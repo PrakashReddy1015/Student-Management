@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+<h2>Edit Student</h2>
+
+<form method="post">
+  <input class="form-input" name="name" value="{{ student.name }}">
+  <input class="form-input" name="year" value="{{ student.year }}">
+  <input class="form-input" name="course" value="{{ student.course }}">
+
+  <button class="btn blue-btn">Update</button>
+</form>
+
+<a class="btn green-btn small-btn" href="/view">Back</a>
+</div>

@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="left-box">
+    <h2>Login</h2>
+
+    <form method="post">
+        <input class="form-input" name="username" placeholder="Username">
+<input class="form-input" type="password" name="password" placeholder="Password">
+
+<button class="btn blue-btn">Login</button>
+
+    </form>
+
+    <a href="/register">New user? Register</a>
+</div>

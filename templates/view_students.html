@@ -1,0 +1,91 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+
+    {% for msg in get_flashed_messages() %}
+        <div class="flash">{{ msg }}</div>
+    {% endfor %}
+
+    <h2>Student List</h2>
+
+    <!-- Search Form -->
+   <div style="display:flex; gap:10px; align-items:center; justify-content:flex-start; margin-bottom:20px;">
+
+    <form method="GET" action="/view" style="display:flex; gap:10px;">
+    <input type="text" name="q" placeholder="Search student..." value="{{ request.args.get('q','') }}">
+    <button type="submit">Search</button>
+</form>
+
+
+    <button
+        class="btn green-btn small-btn"
+        style="margin-top:0;"
+        type="button"
+        onclick="window.location.href='/add'">
+        Add Student
+    </button>
+
+</div>
+
+    
+    <!-- Table -->
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Year</th>
+            <th>Course</th>
+            <th>Action</th>
+        </tr>
+
+        {% for s in students %}
+        <tr>
+            <td>{{ s["name"] }}</td>
+            <td>{{ s["year"] }}</td>
+            <td>{{ s["course"] }}</td>
+            <td>
+    <div style="display:flex; gap:10px; justify-content:center;">
+        <a class="btn blue-btn small-btn" href="/edit/{{ s['_id'] }}">Edit</a>
+        <a class="btn red-btn small-btn" href="/delete/{{ s['_id'] }}">Delete</a>
+    </div>
+</td>
+
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- Pagination -->
+  <!-- Pagination -->
+<div class="pagination-bar">
+
+    <div class="page-left">
+        <span>Page {{ page }} of {{ total_pages }}</span>
+
+        {% if page > 1 %}
+            <a href="/view?page={{ page-1 }}" class="arrow-btn">⬅</a>
+        {% endif %}
+
+        {% if page < total_pages %}
+            <a href="/view?page={{ page+1 }}" class="arrow-btn">➡</a>
+        {% endif %}
+    </div>
+
+    <div class="page-right">
+        <a href="/dashboard" class="btn green-btn small-btn">Back to Dashboard</a>
+    </div>
+
+</div>
+
+
+    <!-- Previous -->
+    <div>
+        {% if page > 1 %}
+            <a class="btn blue-btn small-btn" href="/view?page={{ page-1 }}">⬅</a>
+        {% endif %}
+    </div>
+
+    <!-- Page info -->
+    
+
+
+
+
